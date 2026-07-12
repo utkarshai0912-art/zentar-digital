@@ -744,7 +744,7 @@ export default function Hero() {
       {/* ============================================================ */}
       /*  MAIN CONTENT                                                 */
       {/* ============================================================ */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-32 pb-20 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-12 md:pb-16 text-center">
         {/* -------- BADGE (enhanced with glow ring) -------- */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.9 }}
@@ -766,7 +766,7 @@ export default function Hero() {
               ease: "easeInOut",
             }}
           >
-            <div className="w-48 h-12 rounded-full bg-gradient-to-r from-primary/30 via-accent/30 to-cyan/30" />
+            <div className="w-36 h-10 rounded-full bg-gradient-to-r from-primary/25 via-accent/25 to-cyan/25" />
           </motion.div>
 
           <motion.span
@@ -993,16 +993,16 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.6, duration: 0.6 }}
-          className="mt-20"
+          className="mt-10 md:mt-14"
         >
           <p className="text-xs text-muted uppercase tracking-widest mb-6">
             Trusted by innovative companies worldwide
           </p>
 
-          <div className="relative overflow-hidden">
+          <div className="relative">
             {/* Gradient edge glows (left + right) */}
-            <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-background via-background/80 to-transparent" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-background via-background/80 to-transparent" />
+            <div className="absolute left-0 top-0 bottom-0 w-20 z-20 pointer-events-none bg-gradient-to-r from-background to-transparent" />
+            <div className="absolute right-0 top-0 bottom-0 w-20 z-20 pointer-events-none bg-gradient-to-l from-background to-transparent" />
 
             {/* Scrolling marquee */}
             <div className="overflow-hidden mask-edges">
