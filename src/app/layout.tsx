@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import ClientProviders from "@/components/ClientProviders";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MouseGradient from "@/components/effects/MouseGradient";
@@ -58,18 +59,20 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-background text-foreground font-sans antialiased min-h-screen relative">
-        {/* Noise texture overlay */}
-        <div className="noise-overlay" />
+        <ClientProviders>
+          {/* Noise texture overlay */}
+          <div className="noise-overlay" />
 
-        {/* Premium cursor gradient */}
-        <MouseGradient />
+          {/* Premium cursor gradient */}
+          <MouseGradient />
 
-        {/* Scroll progress bar */}
-        <ScrollProgress />
+          {/* Scroll progress bar */}
+          <ScrollProgress />
 
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </ClientProviders>
       </body>
     </html>
   );

@@ -478,7 +478,7 @@ export default function Hero() {
   );
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-background">
+    <section className="relative min-h-screen overflow-hidden bg-background">
       {/* ============================================================ */}
       /*  CINEMATIC LIGHT SWEEP (single pass on load)                  */
       {/* ============================================================ */}
@@ -744,7 +744,7 @@ export default function Hero() {
       {/* ============================================================ */}
       /*  MAIN CONTENT                                                 */
       {/* ============================================================ */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-12 md:pb-16 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen flex flex-col items-center justify-center py-20 md:py-24 text-center">
         {/* -------- BADGE (enhanced with glow ring) -------- */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.9 }}
@@ -993,7 +993,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.6, duration: 0.6 }}
-          className="mt-10 md:mt-14"
+          className="mt-8 md:mt-10"
         >
           <p className="text-xs text-muted uppercase tracking-widest mb-6">
             Trusted by innovative companies worldwide
