@@ -598,7 +598,7 @@ export default function Hero() {
           {floatingIcons.map(({ Icon, x, y, delay, size }) => (
             <motion.div
               key={`ficon-${x}`}
-              className="absolute hidden lg:block"
+              className="absolute hidden sm:block"
               style={{ left: x, top: y }}
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -626,7 +626,7 @@ export default function Hero() {
           {floatingCards.map((card, idx) => (
             <motion.div
               key={card.label}
-              className="absolute hidden lg:flex items-center gap-3 px-4 py-3 rounded-xl glass shadow-2xl"
+              className={`absolute ${idx < 3 ? "flex" : "hidden md:flex"} items-center gap-2 md:gap-3 px-2 md:px-4 py-2 md:py-3 rounded-xl glass shadow-2xl`}
               style={{
                 left: card.x,
                 top: card.y,
@@ -674,7 +674,7 @@ export default function Hero() {
 
               {/* Continuous gentle float */}
               <motion.div
-                className="flex items-center gap-3"
+                className="flex items-center gap-2 md:gap-3"
                 animate={{
                   y: [0, -4, 0],
                 }}
@@ -701,17 +701,17 @@ export default function Hero() {
                     ease: "easeInOut",
                     delay: card.delay * 0.6,
                   }}
-                  className={`w-9 h-9 rounded-lg bg-gradient-to-br ${card.color} flex items-center justify-center shadow-lg shrink-0`}
+                  className={`w-7 h-7 md:w-9 md:h-9 rounded-lg bg-gradient-to-br ${card.color} flex items-center justify-center shadow-lg shrink-0`}
                 >
-                  <card.icon className="w-5 h-5 text-white" />
+                  <card.icon className="w-4 h-4 md:w-5 md:h-5 text-white" />
                 </motion.div>
 
                 <div>
-                  <span className="text-[10px] text-muted uppercase tracking-wider">
+                  <span className="text-[8px] md:text-[10px] text-muted uppercase tracking-wider">
                     {card.label}
                   </span>
                   <motion.p
-                    className="text-sm font-bold text-foreground"
+                    className="text-xs md:text-sm font-bold text-foreground"
                     animate={{ opacity: [0.85, 1, 0.85] }}
                     transition={{
                       duration: 2,
