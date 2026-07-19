@@ -4,14 +4,20 @@ import { getFirestore } from "firebase/firestore";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAU6sjkjK_gVMSodvwg_tcXWG-B9PxYpkQ",
-  authDomain: "authentication-23f9c.firebaseapp.com",
-  projectId: "authentication-23f9c",
-  storageBucket: "authentication-23f9c.firebasestorage.app",
-  messagingSenderId: "295397784604",
-  appId: "1:295397784604:web:05312ccdd83ba4a1d2b3d9",
-  measurementId: "G-E344CYR5LV",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
+
+if (!firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.projectId) {
+  throw new Error(
+    "Firebase configuration missing. Check NEXT_PUBLIC_FIREBASE_* environment variables."
+  );
+}
 
 // Initialize Firebase (avoid duplicate initialization)
 const app: FirebaseApp =

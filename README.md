@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZENTAR DIGITAL
+
+AI-powered digital transformation agency — landing page built with Next.js, Tailwind CSS, and Framer Motion.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Copy and fill environment variables
+cp .env.example .env.local
+
+# Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS v4
+- **Animation:** Framer Motion 12
+- **Auth:** Firebase Authentication (Google + Email/Password)
+- **Icons:** Lucide React
+- **Fonts:** Inter + JetBrains Mono (via next/font)
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ensure all environment variables from `.env.example` are set in your Vercel project dashboard.
+
+## 🔒 Security Notice
+
+> **⚠️ Git history contains previously hardcoded Firebase credentials.**
+>
+> Initial commits had Firebase config values hardcoded in `src/lib/firebase.ts`. These have been moved to environment variables, but the old values persist in git history.
+>
+> **If you cloned or forked this repo before the fix**, rotate your Firebase API key in the [Firebase Console](https://console.firebase.google.com) (Project Settings > General > Your apps > Web apps > API key).
+>
+> Firebase API keys are public identifiers — they don't grant access on their own. Security is enforced via **Firebase Security Rules** and **App Check**. Rotating is precautionary.
+>
+> To purge the history:
+> ```bash
+> git filter-repo --path src/lib/firebase.ts --invert-paths
+> ```
+
+---
+
+*Built with [Next.js](https://nextjs.org)*
