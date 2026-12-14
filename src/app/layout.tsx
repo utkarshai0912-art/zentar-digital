@@ -1,49 +1,49 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import MouseGradient from "@/components/effects/MouseGradient";
-import ScrollProgress from "@/components/effects/ScrollProgress";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ZENTAR DIGITAL | AI Automation & Digital Transformation",
+  title: "ZENTAR DIGITAL — Hindi & English AI Call and WhatsApp Automation",
   description:
-    "Transform your business with AI-powered automation solutions. ZENTAR DIGITAL delivers cutting-edge AI voice agents, chatbots, CRM automation, and digital transformation services.",
+    "24/7 Hindi & English AI Voice Receptionist, missed-call WhatsApp follow-up, and old-quote reactivation for Indian HVAC, solar, plumbing, and home service businesses. Etawah, UP.",
   keywords: [
-    "AI automation",
-    "digital transformation",
-    "AI voice agents",
-    "chatbots",
-    "CRM automation",
-    "business automation",
+    "AI automation India",
+    "Hindi AI voice agent",
+    "WhatsApp automation home services",
+    "HVAC solar plumbing lead automation",
+    "missed call WhatsApp reply India",
+    "ZENTAR DIGITAL Etawah",
   ],
   openGraph: {
-    title: "ZENTAR DIGITAL | AI Automation & Digital Transformation",
+    title: "ZENTAR DIGITAL — AI Call & WhatsApp Automation for Indian Trades",
     description:
-      "Transform your business with AI-powered automation solutions.",
+      "Answer every call in Hindi or English, reply to missed inquiries on WhatsApp in under 30 seconds, and reactivate silent quotes.",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     siteName: "ZENTAR DIGITAL",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZENTAR DIGITAL | AI Automation & Digital Transformation",
+    title: "ZENTAR DIGITAL — AI Call & WhatsApp Automation for Indian Trades",
     description:
-      "Transform your business with AI-powered automation solutions.",
+      "24/7 Hindi & English AI Voice Receptionist, WhatsApp lead follow-up, and CRM automation.",
   },
   robots: {
     index: true,
@@ -57,18 +57,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-background text-foreground font-sans antialiased min-h-screen relative">
+    <html lang="en" className={`${dmSans.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-background text-foreground font-sans antialiased min-h-screen">
         <ClientProviders>
-          {/* Noise texture overlay */}
-          <div className="noise-overlay" />
-
-          {/* Premium cursor gradient */}
-          <MouseGradient />
-
-          {/* Scroll progress bar */}
-          <ScrollProgress />
-
           <Navbar />
           <main>{children}</main>
           <Footer />

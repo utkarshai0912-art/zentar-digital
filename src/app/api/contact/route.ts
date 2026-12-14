@@ -34,10 +34,18 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { name, email, company, message } = body;
+    const { name, email, phone, company, message, type } = body;
 
-    // Validate required fields
-    if (!name || !email || !message) {
+    const isNewsletter = type === "newsletter";
+
+    if (isNewsletter) {
+      if (!email) {
+        return NextResponse.json(
+          { error: "Email address is required" },
+          { status: 400 }
+        );
+      }
+    } else if (!name || !email || !message) {
       return NextResponse.json(
         { error: "Name, email, and message are required" },
         { status: 400 }
@@ -46,10 +54,11 @@ export async function POST(request: Request) {
 
     // Sanitize and trim inputs
     const sanitized = {
-      name: String(name).trim().slice(0, 100),
+      name: String(name || (isNewsletter ? "Newsletter Subscriber" : "")).trim().slice(0, 100),
       email: String(email).trim().toLowerCase().slice(0, 254),
+      phone: String(phone || "").trim().slice(0, 30),
       company: String(company || "").trim().slice(0, 100),
-      message: String(message).trim().slice(0, 2000),
+      message: String(message || (isNewsletter ? "Newsletter signup" : "")).trim().slice(0, 2000),
     };
 
     // Basic email validation
@@ -63,9 +72,13 @@ export async function POST(request: Request) {
 
     const appsScriptUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
 
-    if (!appsScriptUrl) {
-      console.warn("GOOGLE_SHEETS_WEBHOOK_URL not configured — submission skipped");
-      return NextResponse.json({ success: true, note: "Logged locally (no webhook configured)" });
+    if (!appsScriptUrl || appsScriptUrl.includes("YOUR_SCRIPT_ID")) {
+      console.warn("GOOGLE_SHEETS_WEBHOOK_URL not configured — returning WhatsApp fallback");
+      return NextResponse.json({
+        success: true,
+        delivered: false,
+        fallback: "whatsapp",
+      });
     }
 
     const response = await fetch(appsScriptUrl, {
@@ -74,8 +87,10 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         name: sanitized.name,
         email: sanitized.email,
+        phone: sanitized.phone,
         company: sanitized.company,
         message: sanitized.message,
+        type: isNewsletter ? "newsletter" : "contact",
         timestamp: new Date().toISOString(),
       }),
     });
@@ -84,7 +99,7 @@ export async function POST(request: Request) {
       throw new Error(`Webhook responded with ${response.status}`);
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, delivered: true });
   } catch (error) {
     console.error("Contact form error:", error);
     return NextResponse.json(

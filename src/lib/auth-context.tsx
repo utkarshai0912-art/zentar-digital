@@ -14,9 +14,8 @@ import {
   createUserWithEmailAndPassword,
   signOut as firebaseSignOut,
   User,
-  GoogleAuthProvider,
 } from "firebase/auth";
-import { auth, googleProvider } from "@/lib/firebase";
+import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 
 interface AuthContextType {
   user: User | null;
@@ -31,50 +30,44 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isFirebaseConfigured);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
+    if (!auth) {
+      setLoading(false);
+      return;
+    }
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
       setLoading(false);
     });
     return unsubscribe;
   }, []);
 
   const signInWithGoogle = async () => {
-    try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (error) {
-      console.error("Auth error: Google sign-in failed");
-      throw error;
+    if (!auth || !googleProvider) {
+      throw new Error("Sign-in is not configured in this environment.");
     }
+    await signInWithPopup(auth, googleProvider);
   };
 
   const signInWithEmail = async (email: string, password: string) => {
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (error) {
-      console.error("Auth error: Email sign-in failed");
-      throw error;
+    if (!auth) {
+      throw new Error("Sign-in is not configured in this environment.");
     }
+    await signInWithEmailAndPassword(auth, email, password);
   };
 
   const signUpWithEmail = async (email: string, password: string) => {
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-    } catch (error) {
-      console.error("Auth error: Email sign-up failed");
-      throw error;
+    if (!auth) {
+      throw new Error("Sign-in is not configured in this environment.");
     }
+    await createUserWithEmailAndPassword(auth, email, password);
   };
 
   const signOut = async () => {
-    try {
-      await firebaseSignOut(auth);
-    } catch (error) {
-      console.error("Auth error: Sign-out failed");
-      throw error;
-    }
+    if (!auth) return;
+    await firebaseSignOut(auth);
   };
 
   return (

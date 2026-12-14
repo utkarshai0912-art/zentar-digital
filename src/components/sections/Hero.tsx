@@ -1,644 +1,113 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  type Variants,
-} from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, MessageCircle, PhoneIncoming, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
-import ParticleBackground from "@/components/effects/ParticleBackground";
-import { cn } from "@/lib/utils";
+import { buildWhatsAppUrl } from "@/lib/business";
 
-/* Data */
-
-const headlineChars = "Transform Your Business".split("");
-const gradientChars = "with AI Automation".split("");
-
-const subtitleWords =
-  "Unlock the power of artificial intelligence to automate, grow, and scale your business. ZENTAR DIGITAL delivers cutting-edge AI solutions that transform operations, boost revenue, and give you a competitive edge.".split(
-    " "
-  );
-
-const companyNames = [
-  "TechCorp",
-  "InnovateAI",
-  "DataFlow",
-  "CloudBase",
-  "NexGen",
-  "AlphaTech",
-];
-
-/* Geometric shapes */
-
-interface GeometricShapeData {
-  type: "diamond" | "circle" | "hexagon";
-  x: string;
-  y: string;
-  size: number;
-  color: string;
-  borderColor: string;
-  animDuration: number;
-  animDelay: number;
-}
-
-const geometricShapes: GeometricShapeData[] = [
-  {
-    type: "diamond",
-    x: "10%",
-    y: "20%",
-    size: 140,
-    color: "rgba(59,130,246,0.08)",
-    borderColor: "rgba(59,130,246,0.15)",
-    animDuration: 14,
-    animDelay: 0,
-  },
-  {
-    type: "circle",
-    x: "80%",
-    y: "15%",
-    size: 220,
-    color: "rgba(139,92,246,0.06)",
-    borderColor: "rgba(139,92,246,0.10)",
-    animDuration: 10,
-    animDelay: 1,
-  },
-  {
-    type: "hexagon",
-    x: "12%",
-    y: "70%",
-    size: 120,
-    color: "rgba(6,182,212,0.07)",
-    borderColor: "rgba(6,182,212,0.12)",
-    animDuration: 12,
-    animDelay: 2,
-  },
-  {
-    type: "diamond",
-    x: "76%",
-    y: "75%",
-    size: 100,
-    color: "rgba(245,158,11,0.06)",
-    borderColor: "rgba(245,158,11,0.10)",
-    animDuration: 16,
-    animDelay: 1.5,
-  },
-  {
-    type: "circle",
-    x: "48%",
-    y: "4%",
-    size: 180,
-    color: "rgba(6,182,212,0.05)",
-    borderColor: "rgba(6,182,212,0.08)",
-    animDuration: 11,
-    animDelay: 0.5,
-  },
-  {
-    type: "hexagon",
-    x: "90%",
-    y: "50%",
-    size: 90,
-    color: "rgba(168,85,247,0.06)",
-    borderColor: "rgba(168,85,247,0.10)",
-    animDuration: 13,
-    animDelay: 3,
-  },
-];
-
-/* Morphing orbs */
-
-interface OrbData {
-  x: string;
-  y: string;
-  width: number;
-  height: number;
-  blur: number;
-  colors: string[];
-  duration: number;
-  delay: number;
-}
-
-const orbs: OrbData[] = [
-  {
-    x: "25%",
-    y: "25%",
-    width: 600,
-    height: 600,
-    blur: 160,
-    colors: [
-      "radial-gradient(circle, rgba(59,130,246,0.18), transparent 70%)",
-      "radial-gradient(circle, rgba(139,92,246,0.18), transparent 70%)",
-      "radial-gradient(circle, rgba(6,182,212,0.18), transparent 70%)",
-      "radial-gradient(circle, rgba(59,130,246,0.18), transparent 70%)",
-    ],
-    duration: 28,
-    delay: 0,
-  },
-  {
-    x: "75%",
-    y: "30%",
-    width: 450,
-    height: 450,
-    blur: 140,
-    colors: [
-      "radial-gradient(circle, rgba(168,85,247,0.14), transparent 70%)",
-      "radial-gradient(circle, rgba(236,72,153,0.14), transparent 70%)",
-      "radial-gradient(circle, rgba(168,85,247,0.14), transparent 70%)",
-      "radial-gradient(circle, rgba(59,130,246,0.14), transparent 70%)",
-    ],
-    duration: 24,
-    delay: 0,
-  },
-  {
-    x: "50%",
-    y: "60%",
-    width: 350,
-    height: 350,
-    blur: 120,
-    colors: [
-      "radial-gradient(circle, rgba(6,182,212,0.14), transparent 70%)",
-      "radial-gradient(circle, rgba(16,185,129,0.14), transparent 70%)",
-      "radial-gradient(circle, rgba(6,182,212,0.14), transparent 70%)",
-      "radial-gradient(circle, rgba(59,130,246,0.14), transparent 70%)",
-    ],
-    duration: 18,
-    delay: 0,
-  },
-  {
-    x: "15%",
-    y: "10%",
-    width: 200,
-    height: 200,
-    blur: 100,
-    colors: [
-      "radial-gradient(circle, rgba(244,63,94,0.12), transparent 70%)",
-      "radial-gradient(circle, rgba(168,85,247,0.12), transparent 70%)",
-      "radial-gradient(circle, rgba(244,63,94,0.12), transparent 70%)",
-    ],
-    duration: 16,
-    delay: 0,
-  },
-  {
-    x: "85%",
-    y: "70%",
-    width: 300,
-    height: 300,
-    blur: 130,
-    colors: [
-      "radial-gradient(circle, rgba(59,130,246,0.10), transparent 70%)",
-      "radial-gradient(circle, rgba(6,182,212,0.10), transparent 70%)",
-      "radial-gradient(circle, rgba(59,130,246,0.10), transparent 70%)",
-    ],
-    duration: 20,
-    delay: 0.5,
-  },
-  {
-    x: "35%",
-    y: "80%",
-    width: 250,
-    height: 250,
-    blur: 110,
-    colors: [
-      "radial-gradient(circle, rgba(139,92,246,0.10), transparent 70%)",
-      "radial-gradient(circle, rgba(244,63,94,0.10), transparent 70%)",
-      "radial-gradient(circle, rgba(139,92,246,0.10), transparent 70%)",
-    ],
-    duration: 22,
-    delay: 1,
-  },
-  {
-    x: "5%",
-    y: "50%",
-    width: 280,
-    height: 280,
-    blur: 120,
-    colors: [
-      "radial-gradient(circle, rgba(6,182,212,0.08), transparent 70%)",
-      "radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%)",
-      "radial-gradient(circle, rgba(6,182,212,0.08), transparent 70%)",
-    ],
-    duration: 26,
-    delay: 0.3,
-  },
-];
-
-/* Variants */
-
-const subtitleContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.025, delayChildren: 1.5 },
-  },
-};
-
-const subtitleWordVariants: Variants = {
-  hidden: { opacity: 0, y: 18, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
-};
-
-/* Geometric shape sub-component */
-
-function GeometricShapeElement({ shape }: { shape: GeometricShapeData }) {
-  const baseStyle: React.CSSProperties = {
-    left: shape.x,
-    top: shape.y,
-    width: shape.size,
-    height: shape.size,
-    position: "absolute",
-    pointerEvents: "none",
-  };
-
-  if (shape.type === "diamond") {
-    return (
-      <motion.div
-        className="absolute"
-        style={baseStyle}
-        animate={{
-          rotate: [45, 57, 45],
-          scale: [1, 1.06, 1],
-          opacity: [0.35, 0.65, 0.35],
-        }}
-        transition={{
-          duration: shape.animDuration,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: shape.animDelay,
-        }}
-      >
-        <div
-          className="w-full h-full"
-          style={{
-            background: shape.color,
-            border: `1px solid ${shape.borderColor}`,
-            backdropFilter: "blur(6px)",
-            filter: "blur(2px)",
-            transform: "rotate(45deg)",
-            borderRadius: "4px",
-          }}
-        />
-      </motion.div>
-    );
-  }
-
-  if (shape.type === "circle") {
-    return (
-      <motion.div
-        className="absolute rounded-full"
-        style={{
-          ...baseStyle,
-          background: `radial-gradient(circle at 30% 30%, ${shape.color}, transparent)`,
-          border: `1px solid ${shape.borderColor}`,
-          filter: "blur(60px)",
-        }}
-        animate={{
-          scale: [1, 1.12, 1],
-          opacity: [0.25, 0.55, 0.25],
-          x: [0, 8, -8, 0],
-          y: [0, -8, 8, 0],
-        }}
-        transition={{
-          duration: shape.animDuration,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: shape.animDelay,
-        }}
-      />
-    );
-  }
-
-  return (
-    <motion.div
-      className="absolute"
-      style={baseStyle}
-      animate={{
-        rotate: [0, 360],
-        scale: [1, 1.04, 1],
-        opacity: [0.2, 0.4, 0.2],
-      }}
-      transition={{
-        duration: shape.animDuration * 2,
-        repeat: Infinity,
-        ease: "linear",
-        delay: shape.animDelay,
-      }}
-    >
-      <div
-        className="w-full h-full"
-        style={{
-          background: shape.color,
-          border: `1px solid ${shape.borderColor}`,
-          backdropFilter: "blur(4px)",
-          filter: "blur(1px)",
-          clipPath:
-            "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-        }}
-      />
-    </motion.div>
-  );
-}
-
-/* Main Component */
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothMouseX = useSpring(mouseX, { stiffness: 75, damping: 30 });
-  const smoothMouseY = useSpring(mouseY, { stiffness: 75, damping: 30 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      mouseX.set(x);
-      mouseY.set(y);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
-
-  const bgX = useTransform(smoothMouseX, [-1, 1], [-12, 12]);
-  const bgY = useTransform(smoothMouseY, [-1, 1], [-12, 12]);
-  const midX = useTransform(smoothMouseX, [-1, 1], [-25, 25]);
-  const midY = useTransform(smoothMouseY, [-1, 1], [-25, 25]);
-
-  const [showSweep, setShowSweep] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShowSweep(false), 3200);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <section className="relative min-h-screen overflow-hidden bg-background">
-      {/* Cinematic light sweep */}
-      {showSweep && (
-        <div className="absolute inset-0 z-50 pointer-events-none overflow-hidden">
-          <motion.div
-            className="absolute inset-y-0 w-[50%]"
-            initial={{ left: "-50%" }}
-            animate={{ left: "150%" }}
-            transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.5 }}
-            style={{
-              background: "linear-gradient(90deg, transparent, rgba(59,130,246,0.10), rgba(139,92,246,0.10), transparent)",
-              filter: "blur(80px)",
-              transform: "skewX(-20deg)",
-            }}
-          />
-          <motion.div
-            className="absolute inset-y-0 w-[30%]"
-            initial={{ left: "-30%" }}
-            animate={{ left: "130%" }}
-            transition={{ duration: 2.2, ease: [0.25, 0.1, 0.25, 1], delay: 0.7 }}
-            style={{
-              background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.06), transparent)",
-              filter: "blur(120px)",
-              transform: "skewX(-15deg)",
-            }}
-          />
-        </div>
-      )}
-
-      {/* 3D Depth layers */}
-      <div className="absolute inset-0">
-        {/* Layer 1 — Orbs, grid, particles */}
-        <motion.div className="absolute inset-0" style={{ x: bgX, y: bgY }}>
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-accent/5 to-background" />
-
-          {orbs.map((orb, i) => (
-            <motion.div
-              key={`orb-${i}`}
-              className={cn(
-                "absolute rounded-full blob-morph",
-                i === 0 && "opacity-80",
-                i === 1 && "opacity-70",
-                i === 2 && "opacity-60",
-                i >= 3 && "opacity-50"
-              )}
-              style={{
-                top: orb.y,
-                left: orb.x,
-                width: orb.width,
-                height: orb.height,
-                filter: `blur(${orb.blur}px)`,
-              }}
-              animate={{
-                x: [0, 60, -50, 40, 0],
-                y: [0, -50, 60, -30, 0],
-                scale: [1, 1.1, 0.92, 1.05, 1],
-                background: orb.colors,
-              }}
-              transition={{
-                duration: orb.duration,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: orb.delay,
-              }}
-            />
-          ))}
-
-          <div
-            className="absolute inset-0 opacity-[0.04]"
-            style={{
-              backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-
-          <ParticleBackground />
-        </motion.div>
-
-        {/* Layer 2 — Geometric shapes */}
-        <motion.div className="absolute inset-0" style={{ x: midX, y: midY }}>
-          {geometricShapes.map((shape, i) => (
-            <GeometricShapeElement key={`shape-${i}`} shape={shape} />
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Main content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen flex flex-col items-center justify-center py-20 md:py-24 text-center">
-        {/* Badge */}
+    <section className="pt-28 pb-20 md:pt-32 md:pb-24 px-6">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+        {/* Left: Copy & Actions */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.2, 0.65, 0.3, 0.9] }}
-          className="mb-8 relative"
-        >
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-            style={{ filter: "blur(20px)" }}
-            animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="w-36 h-10 rounded-full bg-gradient-to-r from-primary/25 via-accent/25 to-cyan/25" />
-          </motion.div>
-
-          <motion.span
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-medium bg-primary/10 border border-primary/20 text-primary relative"
-            whileHover={{
-              scale: 1.05,
-              borderColor: "rgba(59,130,246,0.5)",
-              boxShadow: "0 0 30px rgba(59,130,246,0.25)",
-            }}
-          >
-            <motion.div
-              animate={{ rotate: [0, 15, -15, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-            </motion.div>
-            AI-Powered Digital Transformation
-            <motion.div
-              className="w-1.5 h-1.5 rounded-full bg-primary"
-              animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.span>
-        </motion.div>
-
-        {/* Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-4">
-          <span className="inline-flex flex-wrap justify-center">
-            {headlineChars.map((char, i) => (
-              <motion.span
-                key={`hl-${i}`}
-                initial={{ opacity: 0, y: 60, rotateX: -40, scale: 0.8, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
-                transition={{ duration: 0.55, delay: 0.3 + i * 0.04, ease: [0.17, 0.84, 0.44, 1.3] }}
-                className="text-white"
-                style={{ whiteSpace: "pre" }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-          </span>
-          <br />
-          <span className="inline-flex flex-wrap justify-center">
-            {gradientChars.map((char, i) => (
-              <motion.span
-                key={`gl-${i}`}
-                initial={{ opacity: 0, y: 60, rotateX: -40, scale: 0.8, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
-                transition={{ duration: 0.55, delay: 0.8 + i * 0.04, ease: [0.17, 0.84, 0.44, 1.3] }}
-                className="gradient-text"
-                style={{ whiteSpace: "pre" }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-          </span>
-        </h1>
-
-        {/* Subtitle */}
-        <motion.p
-          className="mt-6 text-lg md:text-xl text-muted max-w-2xl mx-auto leading-relaxed"
-          variants={subtitleContainerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {subtitleWords.map((word, i) => (
-            <motion.span key={i} variants={subtitleWordVariants} className="inline-block mr-[0.25em]">
-              {word}
-            </motion.span>
-          ))}
-        </motion.p>
-
-        {/* CTA buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 2.2 }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+          transition={{ duration: 0.4, ease: EASE }}
+          className="lg:col-span-7 text-left"
         >
-          <motion.div className="relative" whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.97 }}>
-            <motion.div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
-              <motion.div
-                className="absolute inset-0"
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: 2 }}
-                style={{
-                  background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent)",
-                  width: "50%",
-                  transform: "skewX(-20deg)",
-                }}
-              />
-            </motion.div>
-            <Button variant="gradient" size="lg" onClick={() => (window.location.href = "#contact")}>
-              Book Free Consultation
-              <motion.span animate={{ x: [0, 6, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}>
-                <ArrowRight className="w-5 h-5" />
-              </motion.span>
-            </Button>
-            <motion.div
-              className="absolute -inset-1 rounded-xl opacity-0 pointer-events-none"
-              animate={{ opacity: [0, 0.3, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-              style={{ background: "linear-gradient(135deg, rgba(59,130,246,0.3), rgba(139,92,246,0.3))", filter: "blur(12px)", zIndex: -1 }}
-            />
-          </motion.div>
-
-          <motion.div className="relative" whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.97 }}>
-            <motion.div
-              className="absolute -inset-1 rounded-xl opacity-0 pointer-events-none"
-              whileHover={{ opacity: 0.25 }}
-              style={{ background: "linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2))", filter: "blur(16px)", zIndex: -1 }}
-            />
-            <Button variant="outline" size="lg" onClick={() => (window.location.href = "#services")}>
-              <Play className="w-5 h-5" />
-              Get Started
-            </Button>
-          </motion.div>
-        </motion.div>
-
-        {/* Trust marquee */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.6, duration: 0.6 }}
-          className="mt-8 md:mt-10"
-        >
-          <p className="text-xs text-muted uppercase tracking-widest mb-6">
-            Trusted by innovative companies worldwide
+          <p className="text-xs font-mono text-muted mb-4">
+            Hindi and English call automation · Etawah, Uttar Pradesh
           </p>
 
-          <div className="relative">
-            <div className="absolute left-0 top-0 bottom-0 w-20 z-20 pointer-events-none bg-gradient-to-r from-background to-transparent" />
-            <div className="absolute right-0 top-0 bottom-0 w-20 z-20 pointer-events-none bg-gradient-to-l from-background to-transparent" />
+          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-[-0.03em] leading-[1.06] text-foreground">
+            Answer every customer call and WhatsApp lead before your competitor does
+          </h1>
 
-            <div className="overflow-hidden mask-edges">
-              <motion.div
-                className="flex gap-16"
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              >
-                {[...companyNames, ...companyNames].map((name, i) => (
-                  <motion.span
-                    key={`${name}-${i}`}
-                    className="text-base md:text-lg font-bold whitespace-nowrap transition-colors duration-300"
-                    style={{ color: "rgba(255,255,255,0.15)" }}
-                    whileHover={{ color: "rgba(255,255,255,0.8)", scale: 1.05, textShadow: "0 0 20px rgba(59,130,246,0.4), 0 0 40px rgba(59,130,246,0.2)" }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  >
-                    {name}
-                  </motion.span>
-                ))}
-              </motion.div>
+          <p className="mt-6 text-lg text-secondary leading-[1.6] max-w-xl">
+            Built for Indian AC, solar, plumbing, and waterproofing teams. Zentar Digital installs a 24/7 Hindi and English receptionist, instant missed-call WhatsApp replies, and automatic quote follow-ups in 7 days.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => (window.location.href = "#contact")}
+            >
+              Book free audit
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+            </Button>
+
+            <a
+              href={buildWhatsAppUrl("Namaste Zentar Digital, I want to automate calls and WhatsApp leads for my business.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 h-12 px-5 text-[15px] font-medium rounded-[10px] bg-surface-light text-foreground border border-border-light hover:bg-surface-lighter transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
+            >
+              <MessageCircle className="w-4 h-4 text-positive" strokeWidth={1.5} />
+              Chat on WhatsApp
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Right: Product Dispatch Preview (One bright moment) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
+          className="lg:col-span-5"
+        >
+          <div className="surface-card rounded-2xl p-4">
+            <div className="flex items-center justify-between px-2 pb-3 border-b border-border">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-positive" />
+                <span className="text-xs font-mono text-secondary">Live dispatch log · IST</span>
+              </div>
+              <span className="text-xs font-mono text-muted tabular-nums">00:18</span>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {/* Incoming Call */}
+              <div className="surface-raised rounded-xl p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <PhoneIncoming className="w-4 h-4 text-primary" strokeWidth={1.5} />
+                    <span className="text-sm font-medium text-foreground">Rajesh Sharma</span>
+                  </div>
+                  <span className="text-xs font-mono text-muted tabular-nums">+91 98XXX 41209</span>
+                </div>
+                <p className="mt-2 text-xs text-secondary">
+                  Vijaynagar, Etawah · Split AC cooling issue
+                </p>
+              </div>
+
+              {/* AI Hindi Reply */}
+              <div className="rounded-xl p-4 bg-surface border border-border">
+                <p className="text-xs font-mono text-muted mb-1.5">AI Receptionist (Hindi)</p>
+                <p className="text-sm text-foreground leading-relaxed">
+                  Namaste Rajesh ji, kal subah 10:00 AM ka technician visit available hai. Kya slot book kar doon?
+                </p>
+              </div>
+
+              {/* WhatsApp Confirmation */}
+              <div className="rounded-xl p-4 bg-[#17211b] border border-[#4cc38a]/25">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-positive" strokeWidth={1.5} />
+                    <span className="text-sm font-medium text-foreground">Site visit booked</span>
+                  </div>
+                  <span className="text-xs font-mono text-positive tabular-nums">10:00 AM</span>
+                </div>
+                <p className="mt-1.5 text-xs text-secondary">
+                  WhatsApp confirmation sent · Logged in owner sheet
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
       </div>
-
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }
