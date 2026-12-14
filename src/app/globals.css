@@ -21,8 +21,8 @@
   --color-positive: #4cc38a;
   --color-negative: #e5484d;
 
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 /* Custom scrollbar */
