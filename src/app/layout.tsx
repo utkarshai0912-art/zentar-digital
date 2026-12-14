@@ -3,32 +3,34 @@ import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import MouseGradient from "@/components/effects/MouseGradient";
+import ScrollProgress from "@/components/effects/ScrollProgress";
 
 export const metadata: Metadata = {
-  title: "ZENTAR DIGITAL — Hindi & English AI Call and WhatsApp Automation",
+  title: "ZENTAR DIGITAL | AI Automation & Digital Transformation",
   description:
-    "24/7 Hindi & English AI Voice Receptionist, missed-call WhatsApp follow-up, and old-quote reactivation for Indian HVAC, solar, plumbing, and home service businesses. Etawah, UP.",
+    "Transform your business with AI-powered automation solutions. ZENTAR DIGITAL delivers cutting-edge AI voice agents, chatbots, CRM automation, and digital transformation services.",
   keywords: [
-    "AI automation India",
-    "Hindi AI voice agent",
-    "WhatsApp automation home services",
-    "HVAC solar plumbing lead automation",
-    "missed call WhatsApp reply India",
-    "ZENTAR DIGITAL Etawah",
+    "AI automation",
+    "digital transformation",
+    "AI voice agents",
+    "chatbots",
+    "CRM automation",
+    "business automation",
   ],
   openGraph: {
-    title: "ZENTAR DIGITAL — AI Call & WhatsApp Automation for Indian Trades",
+    title: "ZENTAR DIGITAL | AI Automation & Digital Transformation",
     description:
-      "Answer every call in Hindi or English, reply to missed inquiries on WhatsApp in under 30 seconds, and reactivate silent quotes.",
+      "Transform your business with AI-powered automation solutions.",
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     siteName: "ZENTAR DIGITAL",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZENTAR DIGITAL — AI Call & WhatsApp Automation for Indian Trades",
+    title: "ZENTAR DIGITAL | AI Automation & Digital Transformation",
     description:
-      "24/7 Hindi & English AI Voice Receptionist, WhatsApp lead follow-up, and CRM automation.",
+      "Transform your business with AI-powered automation solutions.",
   },
   robots: {
     index: true,
@@ -48,11 +50,20 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
         />
       </head>
-      <body className="bg-background text-foreground font-sans antialiased min-h-screen">
+      <body className="bg-background text-foreground font-sans antialiased min-h-screen relative">
         <ClientProviders>
+          {/* Noise texture overlay */}
+          <div className="noise-overlay" />
+
+          {/* Premium cursor gradient */}
+          <MouseGradient />
+
+          {/* Scroll progress bar */}
+          <ScrollProgress />
+
           <Navbar />
           <main>{children}</main>
           <Footer />

@@ -1,28 +1,97 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Warm Dark Neutral Ramp (Unslop) */
-  --color-background: #161513;
-  --color-foreground: #efe9de;
-  --color-primary: #e06d2c;
-  --color-primary-dark: #c2571b;
-  --color-primary-light: #ee894f;
-  --color-accent: #e06d2c;
-  --color-accent-light: #ee894f;
-  --color-cyan: #4cc38a;
-  --color-cyan-light: #4cc38a;
-  --color-surface: #12110f;
-  --color-surface-light: #1c1a18;
-  --color-surface-lighter: #262421;
-  --color-border: rgba(239, 233, 222, 0.08);
-  --color-border-light: rgba(239, 233, 222, 0.14);
-  --color-secondary: #aaa398;
-  --color-muted: #8a847a;
-  --color-positive: #4cc38a;
-  --color-negative: #e5484d;
-
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-background: #07070d;
+  --color-foreground: #f5f5f7;
+  --color-primary: #3b82f6;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #60a5fa;
+  --color-accent: #8b5cf6;
+  --color-accent-light: #a78bfa;
+  --color-cyan: #06b6d4;
+  --color-cyan-light: #22d3ee;
+  --color-surface: #0e0e1a;
+  --color-surface-light: #1a1a2e;
+  --color-surface-lighter: #242438;
+  --color-border: #1e1e32;
+  --color-border-light: #2e2e4a;
+  --color-muted: #8888a0;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes light-leak {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateX(-20%) rotate(-15deg);
+  }
+  25% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.2;
+    transform: translateX(20%) rotate(5deg);
+  }
+  75% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes gradient-roll {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
 }
 
 /* Custom scrollbar */
@@ -30,20 +99,20 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #12110f;
+  background: #07070d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2b27;
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #423e38;
+  background: linear-gradient(180deg, #60a5fa, #a78bfa);
 }
 
 /* Selection */
 ::selection {
-  background: rgba(224, 109, 44, 0.25);
-  color: #efe9de;
+  background: rgba(59, 130, 246, 0.3);
+  color: #f5f5f7;
 }
 
 /* Smooth scroll */
@@ -51,22 +120,278 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Quiet surface helpers */
-.surface-card {
-  background-color: #1c1a18;
-  border: 1px solid rgba(239, 233, 222, 0.08);
+/* ============================== */
+/*  GLASS MORPHISM 2.0            */
+/* ============================== */
+
+.glass {
+  background: rgba(14, 14, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(30, 30, 50, 0.5);
+  position: relative;
 }
 
-.surface-raised {
-  background-color: #262421;
-  border: 1px solid rgba(239, 233, 222, 0.1);
+/* Top-edge light catch for premium glass */
+.glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.glass-hover:hover {
+  background: rgba(20, 20, 40, 0.7);
+  border-color: rgba(59, 130, 246, 0.3);
 }
 
-/* Soft edge mask for horizontal tickers if used */
+/* Heavy glass - more opaque for better readability on busy backgrounds */
+.glass-heavy {
+  background: rgba(14, 14, 26, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(30, 30, 50, 0.5);
+}
+
+/* Glass with gradient border */
+.glass-border-gradient {
+  background: rgba(14, 14, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+}
+.glass-border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============================== */
+/*  GRADIENT TEXT                 */
+/* ============================== */
+
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient text - colors shift over time */
+.gradient-text-animated {
+  background: linear-gradient(
+    270deg,
+    #3b82f6,
+    #8b5cf6,
+    #06b6d4,
+    #22d3ee,
+    #a78bfa,
+    #3b82f6
+  );
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-roll 8s ease infinite;
+}
+
+/* Gradient text warm - gold/amber variant */
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f59e0b, #f97316, #ef4444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================== */
+/*  GRADIENT BORDER UTILITIES      */
+/* ============================== */
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.gradient-border-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ============================== */
+/*  GRID BACKGROUND                */
+/* ============================== */
+
+.grid-bg {
+  background-image: linear-gradient(
+      rgba(59, 130, 246, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Dense grid for subtle texture */
+.grid-bg-dense {
+  background-image: linear-gradient(
+      rgba(59, 130, 246, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ============================== */
+/*  ANIMATED GRADIENT BG           */
+/* ============================== */
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #07070d, #0e0e1a, #1a1a2e, #07070d);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================== */
+/*  NOISE TEXTURE                  */
+/* ============================== */
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ============================== */
+/*  LIGHT LEAK EFFECT              */
+/* ============================== */
+
+.light-leak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.light-leak::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    135deg,
+    transparent 30%,
+    rgba(59, 130, 246, 0.03) 50%,
+    transparent 70%
+  );
+  animation: light-leak 12s ease-in-out infinite;
+}
+
+/* ============================== */
+/*  MORPHING BLOB                  */
+/* ============================== */
+
+.blob-morph {
+  animation: morph 8s ease-in-out infinite;
+}
+
+/* ============================== */
+/*  CURSOR GLOW (used with JS)     */
+/* ============================== */
+
+.cursor-glow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* ============================== */
+/*  BACKDROP BLUR LEVELS           */
+/* ============================== */
+
+.backdrop-blur-xs {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.backdrop-blur-sm {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.backdrop-blur-md {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.backdrop-blur-lg {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.backdrop-blur-xl {
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+}
+
+/* ============================== */
+/*  MASK EDGES FOR MARQUEE        */
+/* ============================== */
+
 .mask-edges {
   -webkit-mask-image: linear-gradient(
     to right,

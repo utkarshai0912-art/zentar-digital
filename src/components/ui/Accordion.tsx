@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface AccordionItem {
   title: string;
@@ -19,37 +20,42 @@ export default function Accordion({ items, className }: AccordionProps) {
 
   return (
     <div className={cn("space-y-3", className)}>
-      {items.map((item, index) => {
-        const isOpen = openIndex === index;
-        return (
-          <div
-            key={item.title}
-            className="surface-card rounded-xl overflow-hidden"
+      {items.map((item, index) => (
+        <div
+          key={index}
+          className="glass rounded-2xl overflow-hidden transition-all duration-300"
+        >
+          <button
+            onClick={() => setOpenIndex(openIndex === index ? null : index)}
+            className="w-full flex items-center justify-between p-5 md:p-6 text-left cursor-pointer"
           >
-            <button
-              type="button"
-              onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="w-full flex items-center justify-between p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
-            >
-              <span className="text-base font-medium text-foreground pr-4">
-                {item.title}
-              </span>
-              <ChevronDown
-                className={cn(
-                  "w-4 h-4 text-muted transition-transform duration-150 shrink-0",
-                  isOpen && "rotate-180 text-foreground",
-                )}
-                strokeWidth={1.5}
-              />
-            </button>
-            {isOpen && (
-              <div className="px-5 pb-5 text-sm text-secondary leading-relaxed border-t border-border pt-4">
-                {item.content}
-              </div>
+            <span className="text-base md:text-lg font-medium text-foreground">
+              {item.title}
+            </span>
+            <ChevronDown
+              className={cn(
+                "w-5 h-5 text-primary transition-transform duration-300 flex-shrink-0 ml-4",
+                openIndex === index && "rotate-180"
+              )}
+            />
+          </button>
+          <AnimatePresence>
+            {openIndex === index && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className="overflow-hidden"
+              >
+                <div className="px-5 md:px-6 pb-5 md:pb-6 text-muted leading-relaxed">
+                  {item.content}
+                </div>
+              </motion.div>
             )}
-          </div>
-        );
-      })}
+          </AnimatePresence>
+        </div>
+      ))}
     </div>
   );
 }

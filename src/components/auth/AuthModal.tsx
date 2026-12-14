@@ -85,29 +85,29 @@ export default function AuthModal({
 
           {/* Modal */}
           <motion.div
-            className="relative w-full max-w-md surface-card rounded-2xl p-6"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-md glass rounded-2xl p-8 border border-border"
+            initial={{ scale: 0.95, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
           >
             {/* Close button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-raised border border-border flex items-center justify-center text-muted hover:text-foreground transition-colors duration-150"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-light flex items-center justify-center text-muted hover:text-foreground transition-colors"
             >
-              <X className="w-4 h-4" strokeWidth={1.5} />
+              <X className="w-4 h-4" />
             </button>
 
             {/* Header */}
-            <div className="mb-6">
-              <h2 className="text-xl font-medium text-foreground mb-1">
-                {mode === "login" ? "Sign in" : "Create account"}
+            <div className="text-center mb-6">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
+                {mode === "login" ? "Welcome Back" : "Create Account"}
               </h2>
-              <p className="text-sm text-secondary">
+              <p className="text-sm text-muted">
                 {mode === "login"
-                  ? "Access your Zentar Digital account"
-                  : "Create your Zentar Digital account"}
+                  ? "Sign in to access your dashboard"
+                  : "Sign up to get started with ZENTAR DIGITAL"}
               </p>
             </div>
 
@@ -148,18 +148,18 @@ export default function AuthModal({
             {/* Email Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" strokeWidth={1.5} />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
                   required
-                  className="w-full h-11 pl-10 pr-4 rounded-[10px] bg-surface-raised border border-border text-foreground placeholder-muted text-sm focus:outline-none focus:border-border-light focus:ring-2 focus:ring-primary/40 transition-colors duration-150"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface border border-border text-foreground placeholder-muted text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                 />
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" strokeWidth={1.5} />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                 <input
                   type="password"
                   value={password}
@@ -167,25 +167,25 @@ export default function AuthModal({
                   placeholder="Password"
                   required
                   minLength={6}
-                  className="w-full h-11 pl-10 pr-4 rounded-[10px] bg-surface-raised border border-border text-foreground placeholder-muted text-sm focus:outline-none focus:border-border-light focus:ring-2 focus:ring-primary/40 transition-colors duration-150"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface border border-border text-foreground placeholder-muted text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                 />
               </div>
 
               {error && (
-                <p className="text-xs text-negative text-center">{error}</p>
+                <p className="text-xs text-red-400 text-center">{error}</p>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-[10px] bg-foreground text-background font-medium text-sm hover:bg-[#e4ddd0] transition-colors duration-150 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                 ) : mode === "login" ? (
-                  "Sign in"
+                  "Sign In"
                 ) : (
-                  "Sign up"
+                  "Sign Up"
                 )}
               </button>
             </form>

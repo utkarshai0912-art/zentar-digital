@@ -1,6 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { useRef } from "react";
 
 interface SectionProps {
   children: React.ReactNode;
@@ -10,13 +12,18 @@ interface SectionProps {
   grid?: boolean;
 }
 
-export default function Section({ children, className, id }: SectionProps) {
+export default function Section({ children, className, id, gradient, grid }: SectionProps) {
   return (
     <section
       id={id}
-      className={cn("relative py-20 md:py-24 px-6 border-t border-border", className)}
+      className={cn(
+        "relative py-20 md:py-32 px-4 overflow-hidden",
+        gradient && "animated-gradient",
+        grid && "grid-bg",
+        className
+      )}
     >
-      <div className="max-w-6xl mx-auto">{children}</div>
+      <div className="max-w-7xl mx-auto relative z-10">{children}</div>
     </section>
   );
 }
@@ -25,7 +32,7 @@ export function SectionHeader({
   title,
   subtitle,
   badge,
-  align = "left",
+  align = "center",
 }: {
   title: string;
   subtitle?: string;
@@ -33,25 +40,29 @@ export function SectionHeader({
   align?: "left" | "center";
 }) {
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.6 }}
       className={cn(
-        "max-w-2xl mb-12",
-        align === "center" && "mx-auto text-center",
+        "max-w-3xl mb-16",
+        align === "center" && "mx-auto text-center"
       )}
     >
       {badge && (
-        <p className="text-xs font-mono text-muted mb-3">
+        <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-primary/10 text-primary border border-primary/20 mb-4">
           {badge}
-        </p>
+        </span>
       )}
-      <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] leading-[1.15] text-foreground">
+      <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base text-secondary leading-relaxed">
+        <p className="mt-4 text-lg text-muted leading-relaxed max-w-2xl mx-auto">
           {subtitle}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 }
